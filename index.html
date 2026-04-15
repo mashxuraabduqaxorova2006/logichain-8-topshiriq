@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiChain | Blockchain Supply Chain</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">📦</span>
+            <div class="logo-text">Logi<span>Chain</span></div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-link active" onclick="showPage('dashboard')">📊 Dashboard</div>
+            <div class="nav-link" onclick="showPage('warehouse')">🏭 Ombor (Registration)</div>
+            <div class="nav-link" onclick="showPage('relay')">🔄 Egalik Transferi</div>
+            <div class="nav-link" onclick="showPage('transit')">🚚 Tranzit (Tracking)</div>
+            <div class="nav-link" onclick="showPage('audit')">📜 Audit & Tarix</div>
+            <div class="nav-link" onclick="showPage('verify')">🔍 Haqiqiylik</div>
+        </nav>
+
+        <div style="margin-top: auto; border-top: 1px solid var(--border); padding-top: 20px;">
+            <button id="connectBtn" class="btn btn-primary" style="width: 100%;">Connect Wallet</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <!-- Dashboard -->
+        <section id="dashboard" class="page active">
+            <div class="header">
+                <h1>📊 Global Logistics Dashboard</h1>
+                <p>Ta'minot zanjirini blockchain orqali real vaqt rejimida kuzatish tizimi.</p>
+            </div>
+
+            <div class="dash-grid">
+                <div class="card dash-card">
+                    <div class="dash-val" id="stat-products">0</div>
+                    <div class="dash-label">Jami Mahsulotlar</div>
+                </div>
+                <div class="card dash-card">
+                    <div class="dash-val" id="stat-transit">0</div>
+                    <div class="dash-label">Yo'ldagi Yuklar</div>
+                </div>
+                <div class="card dash-card">
+                    <div class="dash-val" id="stat-delivered">0</div>
+                    <div class="dash-label">Yetkazildi</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🚛 Tizim haqida</div>
+                <p style="color: var(--text-dim); line-height: 1.8;">
+                    LogiChain — bu mahsulotlarning ishlab chiqarish bosqichidan to yakuniy iste'molchigacha bo'lgan yo'lini shaffof tarzda audit qiluvchi platforma. Har bir tranzaksiya, egalik almashishi va manzil o'zgarishi blokcheynda muhrlanadi. Bu soxta mahsulotlar savdosini to'xtatadi va logistika jarayonlarini tezlashtiradi.
+                </p>
+            </div>
+        </section>
+
+        <!-- Warehouse Panel -->
+        <section id="warehouse" class="page">
+            <div class="header"><h1>🏭 Warehouse Entry</h1></div>
+            <div class="card">
+                <h2 class="card-title">Mahsulotni Tizimga Kiritish</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>MAHSULOT NOMI</label>
+                        <input type="text" id="prodName" placeholder="Masalan: iPhone 15 Pro Max">
+                    </div>
+                    <div class="form-group">
+                        <label>DOKUMENTASIYA / SERIYA</label>
+                        <input type="text" id="prodDesc" placeholder="IMEI: 324155... | Batch: #88">
+                    </div>
+                    <div class="form-group full">
+                        <label>BOSHIDAGI MANZIL (Kelib chiqishi)</label>
+                        <input type="text" id="originLoc" placeholder="Zavod #1, Shenjen, Xitoy">
+                    </div>
+                </div>
+                <br>
+                <button class="btn btn-primary" onclick="registerProduct()">✅ Tizimga Qo'shish</button>
+            </div>
+        </section>
+
+        <!-- Relay Panel -->
+        <section id="relay" class="page">
+            <div class="header"><h1>🔄 Ownership Relay</h1></div>
+            <div class="card">
+                <h2 class="card-title">Egalik Huquqini O'tkazish</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>MAHSULOT ID</label>
+                        <input type="number" id="transferId" placeholder="0, 1, 2...">
+                    </div>
+                    <div class="form-group">
+                        <label>YANGI EGA (Address)</label>
+                        <input type="text" id="newOwnerAddr" placeholder="0x...">
+                    </div>
+                    <div class="form-group full">
+                        <label>HOZIRGI MANZIL (Transfer Punkti)</label>
+                        <input type="text" id="transferLoc" placeholder="Toshkent Bojxona Terminali">
+                    </div>
+                </div>
+                <br>
+                <button class="btn btn-primary" onclick="transferOwnership()">🚀 Transferni Tasdiqlash</button>
+            </div>
+        </section>
+
+        <!-- Transit Panel -->
+        <section id="transit" class="page">
+            <div class="header"><h1>🚚 Real-time Tracking</h1></div>
+            <div class="card">
+                <h2 class="card-title">Holatni Yangilash</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>MAHSULOT ID</label>
+                        <input type="number" id="updateId" placeholder="ID kiritish">
+                    </div>
+                    <div class="form-group">
+                        <label>HOZIRGI MANZIL</label>
+                        <input type="text" id="updateLoc" placeholder="Samarqand Logistika Markazi">
+                    </div>
+                    <div class="form-group">
+                        <label>YANGI HOLAT</label>
+                        <select id="updateStatus">
+                            <option value="1">Tranzitda (In Transit)</option>
+                            <option value="2">Yetkazildi (Delivered)</option>
+                            <option value="3">Bekor qilindi (Canceled)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>IZOH / ESLATMA</label>
+                        <input type="text" id="updateNote" placeholder="Yuk yuklandi, yetkazish kutilmoqda">
+                    </div>
+                </div>
+                <br>
+                <button class="btn btn-primary" onclick="updateStatus()">📍 Holatni Yangilash</button>
+            </div>
+        </section>
+
+        <!-- Audit Panel -->
+        <section id="audit" class="page">
+            <div class="header"><h1>📜 Supply Chain Audit</h1></div>
+            <div class="card" style="max-width: 800px;">
+                <h2 class="card-title">Mahsulot Tarixini Ko'rish</h2>
+                <div style="display: flex; gap: 10px; margin-bottom: 30px;">
+                    <input type="number" id="auditId" placeholder="ID kiritish (masalan: 0)" style="flex: 1;">
+                    <button class="btn btn-primary" onclick="loadHistory()">Auditni Boshlash</button>
+                </div>
+
+                <div id="historyView" class="timeline">
+                    <p style="color: var(--text-dim);">Mahsulot ID raqamini kiriting va audit logini yuklang.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verify Panel -->
+        <section id="verify" class="page">
+            <div class="header"><h1>🔍 Authenticity Verification</h1></div>
+            <div class="card" style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <div class="qr-preview">
+                    <div class="qr-placeholder" id="qrContainer">
+                        <span style="color: #ccc; font-size: 0.8rem;">SCAN QR CODE (Simulated)</span>
+                    </div>
+                </div>
+                <h2 class="card-title">Haqiqiylikni Tekshirish</h2>
+                <div class="form-group">
+                    <input type="number" id="verifyProdId" placeholder="Mahsulot ID kiritish">
+                </div>
+                <br>
+                <button class="btn btn-primary" onclick="verifyProduct()">🔬 Tekshirish</button>
+
+                <div id="verifyResult" style="margin-top: 30px; display: none;">
+                    <!-- Result -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
